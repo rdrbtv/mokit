@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MOKIT — Obsidian Automotive Styling | MINI F55 & BMW F30</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            carbon: '#121215',
+            slateborder: '#27272a',
+            accent: '#e4e4e7',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-nav {
+      background: rgba(9, 9, 11, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .card-surface {
+      background: #121215;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+    .card-surface:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      transform: translateY(-2px);
+    }
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+    }
+    .tab-active {
+      background-color: #f4f4f5;
+      color: #09090b;
+    }
+    .tab-inactive {
+      background-color: transparent;
+      color: #a1a1aa;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tab-inactive:hover {
+      color: #f4f4f5;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Navigation -->
+  <header class="glass-nav sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="font-display font-bold tracking-[0.22em] text-xl text-white">MOKIT</a>
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.16em] text-zinc-400">
+        <a href="#catalog" class="hover:text-white transition">Catalog</a>
+        <a href="#catalog" onclick="setFilter('MINI F55')" class="hover:text-white transition">MINI F55</a>
+        <a href="#catalog" onclick="setFilter('BMW F30')" class="hover:text-white transition">BMW F30</a>
+        <a href="#fitment" class="hover:text-white transition">Fitment Guide</a>
+      </nav>
+      <a href="#catalog" class="text-xs uppercase tracking-[0.14em] px-4 py-2 rounded-full bg-white text-black font-semibold hover:bg-zinc-200 transition">
+        Explore Parts
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="relative w-full h-[78vh] min-h-[520px] max-h-[760px] flex items-end overflow-hidden border-b border-zinc-900">
+    <img src="banner.jpg" alt="BMW F30 and MINI Cooper F55 in dark studio" class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]" />
+    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-obsidian/20"></div>
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pb-14 sm:pb-20">
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-zinc-300 mb-3">Curated OEM+ Styling &bull; MINI F55 &bull; BMW F30</p>
+      <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight text-white max-w-3xl leading-[1.06]">
+        PRECISION STANCE.<br />OBSIDIAN FINISH.
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-zinc-300 max-w-xl leading-relaxed">
+        Hand-picked exterior de-chrome kits, forged carbon accents, and sequential LED upgrades curated specifically for your chassis.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#catalog" onclick="setFilter('ALL')" class="px-6 py-3 rounded-full bg-white text-obsidian text-xs font-semibold uppercase tracking-[0.15em] hover:bg-zinc-200 transition">
+          Shop Full Collection
+        </a>
+        <a href="#catalog" onclick="setFilter('MINI F55')" class="px-6 py-3 rounded-full border border-white/25 text-white text-xs font-semibold uppercase tracking-[0.15em] hover:bg-white/10 transition">
+          MINI F55
+        </a>
+        <a href="#catalog" onclick="setFilter('BMW F30')" class="px-6 py-3 rounded-full border border-white/25 text-white text-xs font-semibold uppercase tracking-[0.15em] hover:bg-white/10 transition">
+          BMW F30
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <main id="catalog" class="flex-1 max-w-7xl mx-auto w-full px-5 sm:px-8 py-16 sm:py-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-zinc-500 mb-2">Curated Selection</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-white">Signature Upgrades</h2>
+      </div>
+
+      <!-- Model Filter Tabs -->
+      <div class="flex flex-wrap gap-2" id="filter-tabs">
+        <button data-filter="ALL" onclick="setFilter('ALL')" class="filter-btn tab-active px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.14em] transition">
+          All (10)
+        </button>
+        <button data-filter="MINI F55" onclick="setFilter('MINI F55')" class="filter-btn tab-inactive px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.14em] transition">
+          MINI F55 (5)
+        </button>
+        <button data-filter="BMW F30" onclick="setFilter('BMW F30')" class="filter-btn tab-inactive px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.14em] transition">
+          BMW F30 (5)
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8"></div>
+  </main>
+
+  <!-- Fitment & Affiliate Transparency Strip -->
+  <section id="fitment" class="border-t border-zinc-900 bg-[#0d0d10]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-2">01 &bull; Fitment First</p>
+        <h3 class="font-display text-lg font-semibold text-white mb-2">Chassis Verified</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Always verify pre-LCI vs. LCI connectors, PDC sensor cutouts, and M-Sport vs. Standard bumper trims on the seller listing before ordering.</p>
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-2">02 &bull; Direct Sourcing</p>
+        <h3 class="font-display text-lg font-semibold text-white mb-2">Curated AliExpress Links</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Every item links directly to verified marketplace listings so you get buyer protection, direct global shipping, and live pricing.</p>
+      </div>
+      <div>
+        <p class="text-xs uppercase tracking-[0.2em] text-zinc-500 mb-2">03 &bull; Community Builds</p>
+        <h3 class="font-display text-lg font-semibold text-white mb-2">Dual View Gallery</h3>
+        <p class="text-sm text-zinc-400 leading-relaxed">Each part includes both studio product photography and an installed dark-studio preview so you can judge the exact obsidian finish.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-900 py-10 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="font-display font-bold tracking-[0.2em] text-zinc-300 text-sm">MOKIT</div>
+      <p>Independent styling showcase for MINI Cooper F55 &amp; BMW 3 Series F30. Links redirect to AliExpress.</p>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 modal-backdrop" onclick="handleBackdropClick(event)">
+    <div class="bg-[#121215] border border-zinc-800 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 max-h-[92vh] overflow-y-auto">
+      <!-- Image Gallery Side -->
+      <div class="bg-black flex flex-col">
+        <div class="relative aspect-[4/3] w-full overflow-hidden bg-zinc-950">
+          <img id="modal-main-img" src="" alt="" class="w-full h-full object-cover transition duration-300" />
+          <button onclick="closeModal()" class="md:hidden absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 text-white flex items-center justify-center border border-white/15">&times;</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2 p-3 bg-[#0e0e11] border-t border-zinc-800/80">
+          <button onclick="selectModalImage(0)" id="thumb-btn-0" class="relative aspect-[4/3] rounded-lg overflow-hidden border-2 border-white opacity-100 transition">
+            <img id="modal-thumb-0" src="" alt="Studio view" class="w-full h-full object-cover" />
+            <span class="absolute bottom-1 left-1 text-[10px] uppercase tracking-wider bg-black/75 text-white px-2 py-0.5 rounded">Studio</span>
+          </button>
+          <button onclick="selectModalImage(1)" id="thumb-btn-1" class="relative aspect-[4/3] rounded-lg overflow-hidden border-2 border-transparent opacity-60 hover:opacity-100 transition">
+            <img id="modal-thumb-1" src="" alt="Installed view" class="w-full h-full object-cover" />
+            <span class="absolute bottom-1 left-1 text-[10px] uppercase tracking-wider bg-black/75 text-white px-2 py-0.5 rounded">On Car</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Details Side -->
+      <div class="p-6 sm:p-8 flex flex-col justify-between relative">
+        <button onclick="closeModal()" class="hidden md:flex absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-900 text-zinc-400 hover:text-white hover:bg-zinc-800 items-center justify-center border border-zinc-800 transition">&times;</button>
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span id="modal-model" class="text-[10px] font-semibold uppercase tracking-[0.18em] px-2.5 py-1 rounded-full bg-zinc-800 text-zinc-200"></span>
+            <span id="modal-category" class="text-[10px] uppercase tracking-[0.18em] text-zinc-500"></span>
+          </div>
+          <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-semibold text-white leading-tight pr-8"></h3>
+          <p id="modal-price" class="mt-3 text-xl font-medium text-zinc-100"></p>
+          <p id="modal-desc" class="mt-4 text-sm text-zinc-400 leading-relaxed"></p>
+
+          <div class="mt-6 pt-5 border-t border-zinc-800/80 space-y-2.5">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-zinc-500 font-semibold">Key Highlights</p>
+            <ul id="modal-specs" class="text-xs text-zinc-300 space-y-1.5 list-disc list-inside"></ul>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4">
+          <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-xl bg-white text-black font-semibold text-xs uppercase tracking-[0.16em] hover:bg-zinc-200 transition">
+            Buy on AliExpress &rarr;
+          </a>
+          <p class="text-[11px] text-zinc-500 text-center mt-2.5">Opens external AliExpress search &bull; Replace URL with your affiliate link</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      // MINI COOPER F55 (5 products)
+      {
+        id: 'mini-union-jack',
+        model: 'MINI F55',
+        category: 'Lighting',
+        title: 'Smoked Union Jack LED Tail Lights',
+        price: '~€145 – €195',
+        images: ['mini_lights_1.jpg', 'mini_lights_2.jpg'],
+        desc: 'Signature sequential LED Union Jack rear lights in a deep smoked obsidian housing. Direct plug-and-play rear upgrade for F55/F56/F57 Gen 3 platforms.',
+        specs: ['Sequential amber turn signals', 'Smoked polycarbonate lens', 'Check LCI vs pre-LCI wiring harness'],
+        url: 'https://www.aliexpress.com/wholesale?SearchText=MINI+F55+F56+Union+Jack+smoked+LED+tail+lights'
+      },
+      {
+        id: 'mini-dechrome-rings',
+        model: 'MINI F55',
+        category: 'De-Chrome',
+        title: 'Gloss Black Headlight & Taillight Bezel Rings',
+        price: '~€45 – €75',
+        images: ['mini_trim_1.jpg', 'mini_trim_2.jpg'],
+        desc: 'Full 4-piece gloss black replacement trim rings to eliminate factory chrome around both headlights and taillights for a cohesive stealth look.',
+        specs: ['OEM-style clip-in replacement tabs', 'UV-resistant piano black ABS', 'No vinyl wrapping required'],
+        url: 'https://www.aliexpress.com/wholesale?SearchText=MINI+F55+gloss+black+headlight+taillight+trim+rings'
+      },
+      {
+        id: 'mini-ambient-led',
+        model: 'MINI F55',
+        category: 'Interior',
+        title: 'Ambient LED Interior Lighting Kit',
+        price: '~€85 – €130',
+        images: ['mini_ambient_1.jpg', 'mini_ambient_2.jpg'],
+        desc: 'Multi-color fiber optic LED upgrade kit for the center circular display ring, dashboard trim, and door panels with crisp ice-blue and amber modes.',
+        specs: ['App or factory button color control', 'Clean hidden harness routing', 'Transformative night cabin atmosphere'],
+        url: 'https://www.aliexpress.com/wholesale?SearchText=MINI+F55+F56+ambient+LED+interior+lighting+kit'
+      },
+      {
+        id: 'mini-side-indicators',
+        model: 'MINI F55',
+        category: 'De-Chrome',
+        title: 'Smoked Sequential Side Indicators & Beltline Trim',
+        price: '~€35 – €55',
+        images: ['mini_indicators_1.jpg', 'mini_indicators_2.jpg'],
+        desc: 'Dynamic smoked LED side repeater markers paired with gloss black beltline molding strip to black out the window line cleanly.',
+        specs: ['Dynamic sweeping amber LEDs', 'Weather-sealed black housing', 'Pairs seamlessly with chrome delete kits'],
+        url: 'https://www.aliexpress.com/wholesale?SearchText=MINI+F55+smoked+sequential+LED+side+marker+beltline+black'
+      },
+      {
+        id: 'mini-forged-carbon',
+        model: 'MINI F55',
+        category: 'Carbon Exterior',
+        title: 'Forged Carbon Mirror Caps & Door Handle Covers',
+        price: '~€65 – €110',
+        images: ['mini_carbon_1.jpg', 'mini_carbon_2.jpg'],
+        desc: 'High-gloss forged carbon style mirror shells and matching door handle covers engineered for exact F55 5-door fitment.',
+        specs: ['5-door F55 handle set included', 'Deep clear-coat forged weave', 'Confirm Comfort Access button cutout'],
+        url: 'https://www.aliexpress.com/wholesale?SearchText=MINI+F55+forged+carbon+mirror+caps+door+handle+covers'
+      },
+
+      // BMW 3 SERIES F30 (5 products)
+      {
+        id: 'bmw-carbon-grille',
+        model: 'BMW F30',
+        category: 'Carbon Exterior',
+        title: 'Forged Carbon Twin-Kidney Front Grille',
+        price: '~€70 – €115',
+        images: ['bmw_grille_1.jpg', 'bmw_grille_2.jpg'],
+        desc: 'Dual-slat M-style kidney grille framed in glossy forged carbon finish to give the F30 front fascia an unmistakably aggressive OEM+ presence.',
+        specs: ['Direct clip-on installation', 'High-gloss forged carbon surround', 'Fits BMW F30/F31 3 Series (2012–2018)'],
+        url: 'https://www.aliexpress.com/wholesale?SearchText=BMW+F30+forged+carbon+double+slat+kidney+grille'
+      },
+      {
+        id: 'bmw-m-mirrors',
+        model: 'BMW F30',
+        category: 'Exterior',
+        title: 'Gloss Black M-Performance Horn Mirror Caps',
+        price: '~€28 – €48',
+        images: ['bmw_mirrors_1.jpg', 'bmw_mirrors_2.jpg'],
+        desc: 'Aerodynamic horn-style replacement mirror housings finished in deep piano black for a sharp motorsport profile.',
+        specs: ['Direct clip-on housing replacement', 'Gloss black UV clear coat', 'Left & right pair included'],
+        url: 'https://www.aliexpress.com/wholesale?SearchText=BMW+F30+gloss+black+M+style+mirror+caps'
+      },
+      {
+        id: 'bmw-steering-carbon',
+        model: 'BMW F30',
+        category: 'Interior',
+        title: 'Forged Carbon Steering Trim & Paddle Shifters',
+        price: '~€85 – €150',
+        images: ['bmw_steering_1.jpg', 'bmw_steering_2.jpg'],
+        desc: 'M-Sport steering wheel center trim paired with extended forged carbon paddle shifters featuring crisp red + / − accents.',
+        specs: ['Fits F30 M-Sport steering wheels', 'Tactile extended shift paddles', 'Dramatic cockpit upgrade'],
+        url: 'https://www.aliexpress.com/wholesale?SearchText=BMW+F30+M+sport+forged+carbon+steering+trim+paddle+shifters'
+      },
+      {
+        id: 'bmw-front-splitter',
+        model: 'BMW F30',
+        category: 'Aero',
+        title: 'Gloss Black Front Bumper Splitter Lip',
+        price: '~€80 – €135',
+        images: ['bmw_splitter_1.jpg', 'bmw_splitter_2.jpg'],
+        desc: 'Multi-piece aggressive front lip spoiler designed specifically for F30 M-Sport bumpers, lowering visual stance with sharp aerodynamic lines.',
+        specs: ['M-Sport front bumper required', 'Rigid gloss black ABS construction', 'Uses factory lower mounting points + screws'],
+        url: 'https://www.aliexpress.com/wholesale?SearchText=BMW+F30+M+sport+gloss+black+front+splitter+lip'
+      },
+      {
+        id: 'bmw-rear-diffuser',
+        model: 'BMW F30',
+        category: 'Aero',
+        title: 'Gloss Black Rear Diffuser & Trunk Lip Spoiler',
+        price: '~€95 – €160',
+        images: ['bmw_diffuser_1.jpg', 'bmw_diffuser_2.jpg'],
+        desc: 'Complete rear-end transformation combining a finned M-Performance style diffuser with a high-kick gloss black trunk spoiler.',
+        specs: ['Choose single vs dual exhaust cutout', 'High-gloss piano black finish', 'M-Sport rear bumper fitment'],
+        url: 'https://www.aliexpress.com/wholesale?SearchText=BMW+F30+M+sport+gloss+black+rear+diffuser+trunk+spoiler'
+      }
+    ];
+
+    let currentFilter = 'ALL';
+    let activeProduct = null;
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = currentFilter === 'ALL'
+        ? products
+        : products.filter(p => p.model === currentFilter);
+
+      grid.innerHTML = filtered.map(product => `
+        <article onclick="openModal('${product.id}')" class="card-surface rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden bg-zinc-950">
+            <img src="${product.images[0]}" alt="${product.title}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.16em] px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-zinc-100 border border-white/10">
+                ${product.model}
+              </span>
+            </div>
+            <div class="absolute bottom-3 right-3 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded bg-black/70 text-zinc-300 border border-white/10">
+              2 Photos
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.18em] text-zinc-500 mb-1.5">${product.category}</p>
+              <h3 class="font-display text-lg font-medium text-white group-hover:text-zinc-200 transition leading-snug">
+                ${product.title}
+              </h3>
+            </div>
+            <div class="mt-5 pt-4 border-t border-zinc-800/70 flex items-center justify-between">
+              <span class="text-sm font-medium text-zinc-200">${product.price}</span>
+              <span class="text-[11px] uppercase tracking-[0.14em] text-zinc-400 group-hover:text-white transition">View &rarr;</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.remove('tab-inactive');
+          btn.classList.add('tab-active');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('tab-inactive');
+        }
+      });
+      renderProducts();
+    }
+
+    function openModal(id) {
+      const product = products.find(p => p.id === id);
+      if (!product) return;
+      activeProduct = product;
+
+      document.getElementById('modal-model').textContent = product.model;
+      document.getElementById('modal-category').textContent = product.category;
+      document.getElementById('modal-title').textContent = product.title;
+      document.getElementById('modal-price').textContent = product.price;
+      document.getElementById('modal-desc').textContent = product.desc;
+      document.getElementById('modal-link').href = product.url;
+
+      document.getElementById('modal-specs').innerHTML = product.specs
+        .map(s => `<li>${s}</li>`).join('');
+
+      document.getElementById('modal-thumb-0').src = product.images[0];
+      document.getElementById('modal-thumb-1').src = product.images[1];
+      selectModalImage(0);
+
+      const modal = document.getElementById('product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function selectModalImage(index) {
+      if (!activeProduct) return;
+      document.getElementById('modal-main-img').src = activeProduct.images[index];
+      [0, 1].forEach(i => {
+        const btn = document.getElementById(`thumb-btn-${i}`);
+        if (i === index) {
+          btn.classList.add('border-white', 'opacity-100');
+          btn.classList.remove('border-transparent', 'opacity-60');
+        } else {
+          btn.classList.remove('border-white', 'opacity-100');
+          btn.classList.add('border-transparent', 'opacity-60');
+        }
+      });
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'product-modal') closeModal();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
